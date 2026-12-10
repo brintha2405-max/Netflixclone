@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Netflix Clone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+header {
+    height: 75px;
+    background: black;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    color: red;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+nav {
+    margin-left: 50px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: red;
+}
+
+/* HERO SECTION */
+
+.hero {
+    height: 550px;
+    background:
+    linear-gradient(to right, #000 5%, transparent 100%),
+    linear-gradient(to top, #111, transparent 40%),
+    url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1600")
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 50px;
+}
+
+.content {
+    max-width: 550px;
+}
+
+.content h1 {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.play {
+    background: white;
+    color: black;
+}
+
+.info {
+    background: #555;
+    color: white;
+    margin-left: 10px;
+}
+
+/* MOVIE SECTION */
+
+.movies {
+    padding: 25px 35px;
+}
+
+.movies h2 {
+    margin-bottom: 18px;
+    font-size: 24px;
+}
+
+.movie-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 5px 20px;
+}
+
+.movie {
+    min-width: 210px;
+    height: 145px;
+    border-radius: 7px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.movie:hover {
+    transform: scale(1.08);
+}
+
+.movie span {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px black;
+}
+
+/* MOVIE IMAGES */
+
+.m1 {
+    background-image: url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500");
+}
+
+.m2 {
+    background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500");
+}
+
+.m3 {
+    background-image: url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500");
+}
+
+.m4 {
+    background-image: url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=500");
+}
+
+.m5 {
+    background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500");
+}
+
+.m6 {
+    background-image: url("https://images.unsplash.com/photo-1511497584788-876760111969?w=500");
+}
+
+.m7 {
+    background-image: url("https://images.unsplash.com/photo-1500534623283-312aade485b7?w=500");
+}
+
+.m8 {
+    background-image: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500");
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: gray;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px;
+    }
+
+    nav {
+        margin-left: 10px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .content h1 {
+        font-size: 40px;
+    }
+
+    .movie {
+        min-width: 160px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">NETFLIX</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#shows">TV Shows</a>
+        <a href="#movies">Movies</a>
+        <a href="#mylist">My List</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="content">
+
+        <h1>THE LAST HORIZON</h1>
+
+        <p>
+        A new world. A hidden truth.
+        One chance to save everything.
+        Discover a thrilling adventure.
+        </p>
+
+        <button class="play" onclick="playMovie()">
+        ▶ Play
+        </button>
+
+        <button class="info" onclick="showInfo()">
+        ⓘ More Info
+        </button>
+
+    </div>
+
+</section>
+
+<!-- TRENDING -->
+
+<section class="movies" id="shows">
+
+    <h2>Trending Now</h2>
+
+    <div class="movie-container">
+
+        <div class="movie m1">
+            <span>RED NOTICE</span>
+        </div>
+
+        <div class="movie m2">
+            <span>THE DEEP</span>
+        </div>
+
+        <div class="movie m3">
+            <span>SHADOW WORLD</span>
+        </div>
+
+        <div class="movie m4">
+            <span>LAST STAND</span>
+        </div>
+
+        <div class="movie m5">
+            <span>WILD HEART</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- POPULAR MOVIES -->
+
+<section class="movies" id="movies">
+
+    <h2>Popular on Netflix</h2>
+
+    <div class="movie-container">
+
+        <div class="movie m6">
+            <span>THE HEIST</span>
+        </div>
+
+        <div class="movie m7">
+            <span>BLUE PLANET</span>
+        </div>
+
+        <div class="movie m8">
+            <span>NIGHT FALL</span>
+        </div>
+
+        <div class="movie m3">
+            <span>UNKNOWN</span>
+        </div>
+
+        <div class="movie m1">
+            <span>THE JOURNEY</span>
+        </div>
+
+    </div>
+
+</section>
+
+<footer id="mylist">
+    Netflix UI Clone | Created using HTML, CSS and JavaScript
+</footer>
+
+<script>
+
+function playMovie() {
+    alert("Your movie is ready to play!");
+}
+
+function showInfo() {
+    alert("THE LAST HORIZON - A thrilling adventure!");
+}
+
+</script>
+
+</body>
+</html>
